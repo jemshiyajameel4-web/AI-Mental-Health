@@ -1,0 +1,248 @@
+{% extends 'user_nav.html' %}
+{% load static %}
+{% block content %}
+{% block hero_area %}{% endblock hero_area %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    .result-wrapper { 
+        background-color: #f8f9fc; 
+        padding: 60px 0; 
+        min-height: 100vh; 
+    }
+    .container { 
+        min-width: 800px;
+    }
+    .result-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+    }
+    .score-title { 
+        font-size: 24px; 
+        font-weight: 600; 
+        color: #2c3e50; 
+        margin-bottom: 20px; 
+    }
+    .score-display {
+        font-size: 48px;
+        font-weight: 700;
+        color: #5e72e4;
+        margin-bottom: 10px;
+    }
+    .score-detail { 
+        font-size: 18px; 
+        color: #6c757d; 
+    }
+    /* --- NEW: Status Display Styles --- */
+    .status-display {
+        margin: 20px 0;
+    }
+    .status-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    .status-message {
+        font-size: 16px;
+        color: #495057;
+        max-width: 600px;
+        margin: 0 auto; /* Center the message text */
+    }
+    .progress {
+        height: 25px;
+        border-radius: 12px;
+        background-color: #e9ecef;
+        margin-top: 20px;
+    }
+    .progress-bar {
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: width 0.6s ease; /* Smooth animation on load */
+    }
+    .history-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .history-title { 
+        font-size: 20px; 
+        font-weight: 600; 
+        color: #2c3e50; 
+        margin-bottom: 20px; 
+    }
+    .history-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #f1f3f5;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .history-score { 
+        font-weight: 600; 
+        color: #343a40; 
+    }
+    .history-date { 
+        color: #6c757d; 
+    }
+    .chart-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        margin-bottom: 25px;
+    }
+</style>
+
+<br><br><br><br><br><br>
+<div class="result-wrapper">
+    <div class="container">
+        <!-- Latest Result Card -->
+        <div class="result-card">
+            <h2 class="score-title">Your Assessment Score</h2>
+            {% if latest_result %}
+                <div class="score-display">{{ latest_result.performance_percentage|floatformat:1 }}%</div>
+                <p class="score-detail">You scored {{ latest_result.total_score }} out of {{ latest_result.max_score }}.</p>
+                
+                <!-- NEW: Status Display -->
+                <div class="status-display">
+                    <h3 class="status-title">{{ status }}</h3>
+                    <p class="status-message">{{ status_message }}</p>
+                </div>
+
+                <div class="progress">
+                    <!-- The class is now dynamic -->
+                    <div class="progress-bar {{ status_color }}" role="progressbar" style="width: {{ latest_result.performance_percentage }}%;" aria-valuenow="{{ latest_result.performance_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                        {{ latest_result.performance_percentage|floatformat:1 }}%
+                    </div>
+                </div>
+                {% if latest_emotion %}
+                <hr>
+                <h5>Latest Emotion Analysis (AI Chat)</h5>
+                <p class="score-detail"><strong>{{ emotion_summary_title }}</strong></p>
+                <p class="score-detail">{{ emotion_summary_message }}</p>
+                {% endif %}
+            {% else %}
+                <p class="score-detail">You have not taken any assessments yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="history-card" style="margin-bottom: 25px;">
+            <h3 class="history-title">Personalized Recommendations</h3>
+            <ul>
+                {% for item in recommendations %}
+                    <li style="margin-bottom: 10px;">{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="chart-card">
+            <h3 class="history-title">Mental Fitness Trend</h3>
+            <p class="text-muted">Questionnaire scores and AI emotion scores are both shown on a 0-100 scale.</p>
+            <canvas id="fitnessTrendChart" height="110"></canvas>
+        </div>
+
+        <!-- Past Results History -->
+        <div class="history-card">
+            <h3 class="history-title">Past Assessment History</h3>
+            {% if past_results %}
+                {% for result in past_results %}
+                    <div class="history-item">
+                        <span class="history-score">{{ result.performance_percentage|floatformat:1 }}%</span>
+                        <span class="history-date">{{ result.created_at|date:"F j, Y, g:i A" }}</span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-center text-muted">No past assessments found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{{ chart_labels|json_script:"chart-labels" }}
+{{ questionnaire_scores|json_script:"chart-questionnaire-scores" }}
+{{ emotion_scores|json_script:"chart-emotion-scores" }}
+
+<script>
+    const labels = JSON.parse(document.getElementById('chart-labels').textContent);
+    const questionnaireScores = JSON.parse(document.getElementById('chart-questionnaire-scores').textContent);
+    const emotionScores = JSON.parse(document.getElementById('chart-emotion-scores').textContent);
+    const statusBandsPlugin = {
+        id: 'statusBandsPlugin',
+        beforeDraw(chart) {
+            const {ctx, chartArea, scales} = chart;
+            if (!chartArea || !scales.y) return;
+
+            const y = scales.y;
+            const bands = [
+                {min: 0, max: 40, color: 'rgba(220, 53, 69, 0.10)', label: 'Needs Attention'},
+                {min: 40, max: 60, color: 'rgba(255, 193, 7, 0.12)', label: 'Moderate'},
+                {min: 60, max: 80, color: 'rgba(23, 162, 184, 0.12)', label: 'Good'},
+                {min: 80, max: 100, color: 'rgba(40, 167, 69, 0.10)', label: 'Excellent'}
+            ];
+
+            ctx.save();
+            bands.forEach((band) => {
+                const yTop = y.getPixelForValue(band.max);
+                const yBottom = y.getPixelForValue(band.min);
+                const height = yBottom - yTop;
+                ctx.fillStyle = band.color;
+                ctx.fillRect(chartArea.left, yTop, chartArea.right - chartArea.left, height);
+
+                ctx.fillStyle = 'rgba(33, 37, 41, 0.65)';
+                ctx.font = '12px sans-serif';
+                ctx.fillText(band.label, chartArea.left + 8, yTop + 14);
+            });
+            ctx.restore();
+        }
+    };
+
+    const chartCanvas = document.getElementById('fitnessTrendChart');
+    if (chartCanvas) {
+        new Chart(chartCanvas, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Questionnaire Score (%)',
+                        data: questionnaireScores,
+                        borderColor: '#5e72e4',
+                        backgroundColor: 'rgba(94, 114, 228, 0.12)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'AI Emotion Score (%)',
+                        data: emotionScores,
+                        borderColor: '#0f9d58',
+                        backgroundColor: 'rgba(15, 157, 88, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        spanGaps: true,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100
+                    }
+                }
+            },
+            plugins: [statusBandsPlugin]
+        });
+    }
+</script>
+{% endblock content %}

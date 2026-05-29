@@ -1,0 +1,70 @@
+{% extends 'user_nav.html' %}
+{% load static %}
+
+{% block hero_area %}
+<style>
+    body > div:first-of-type { margin-top: 0 !important; }
+</style>
+<br><br><br><br><br><br>
+<section class="hero-area" style="height: 200px; background: linear-gradient(to right, #00b09b, #96c93d);">
+    <div class="container h-100 d-flex align-items-center justify-content-center">
+        <h2 class="text-white">My Profile</h2>
+    </div>
+</section>
+{% endblock hero_area %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">Account Details</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="text-muted" style="width: 30%;">Full Name</th>
+                                <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted">Email Address</th>
+                                <td>{{ login.email }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted">Contact Number</th>
+                                <td>{{ patient.contact_no }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted">Emergency Contact</th>
+                                <td>{{ patient.emergency_contact }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted">Age</th>
+                                <td>{{ patient.age }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="text-muted">Gender</th>
+                                <td>{{ patient.gender }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-start">
+                        <a href="{% url 'edit_profile' %}" class="btn btn-primary mr-2">
+                            <i class="fa fa-edit"></i> Edit Profile
+                        </a>
+                        <a href="{% url 'change_password' %}" class="btn btn-outline-secondary">
+                            <i class="fa fa-key"></i> Change Password
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

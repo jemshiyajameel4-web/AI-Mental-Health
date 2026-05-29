@@ -1,0 +1,59 @@
+{% extends "index_nav.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+
+<div class="breadcumb-area bg-img bg-overlay"
+     style="background-image: url({% static 'img/bg-img/breadcumb3.jpg' %});">
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+            <div class="col-12">
+                <div class="breadcumb-content">
+                    <h2 class="breadcumb-title">Patient Registration</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="medilife-contact-area section-padding-100">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-lg-8">
+                <div class="contact-form">
+
+                    <div class="section-heading text-center">
+                        <h2>Create Patient Account</h2>
+                        <p>Please fill in the details below</p>
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form|crispy }}
+
+                        <!-- SUBMIT BUTTON -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn medilife-btn">
+                                Register <span>+</span>
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

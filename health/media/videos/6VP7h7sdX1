@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=uUscS1-gejmfaQZNj52aR3i_-zLufA-UpNGCSWI3mMAEqZ0H2svZGjjTw1Y7Grswly4TOmFGa691ONk8L546wu8FeFJcOjpAr51dAgPekFgd7UfGehBVKzn9m5_2QjS3vonQAbJ_XwX5CBDu7P7MSzSTLPLhV5YIcXANHINCr17KHoQZlLXgcybFvN_snN-TxSuClR33aBM0vM1qERQtQQ" charset="UTF-8"></script><style>body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans,
+  Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica,
+  "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, "ＭＳ Ｐゴシック",
+  Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+h1 {
+  font-size: 2em;
+}
+
+h2 {
+  font-size: 1.6em;
+}
+
+.wrapper {
+  text-align: center;
+}
+
+a {
+  align-items: center;
+  background-color: #ddd;
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: black;
+  display: inline-block;
+  font-weight: bold;
+  margin: 8px;
+  min-width: 60px;
+  padding: 16px 32px;
+  text-decoration: none;
+}</style></head><body><div class="wrapper"><h1 data-gestalt-valid-html="Heading">Pinterest is no longer supported on this browser (<!-- -->IE<!-- --> <!-- -->7<!-- -->)</h1><h2 data-gestalt-valid-html="Heading">Please download a modern browser:</h2><a data-gestalt-valid-html="Link" href="https://www.google.com/chrome/" rel="noreferrer noopener" target="_blank">Google Chrome</a><a data-gestalt-valid-html="Link" href="https://www.mozilla.org/en-US/firefox/" rel="noreferrer noopener" target="_blank">Mozilla Firefox</a><a data-gestalt-valid-html="Link" href="https://www.microsoft.com/en-us/edge" rel="noreferrer noopener" target="_blank">Microsoft Edge</a><a data-gestalt-valid-html="Link" href="https://www.opera.com/" rel="noreferrer noopener" target="_blank">Opera</a></div><script type="text/javascript">if (window.PWS_TRACE_LOGGER) {
+  var annotations = [{"key":"headPromiseEnd","timestamp":1773680182138},{"key":"ttfb","timestamp":1773680182138}];
+  if (annotations.length) {
+    window.PWS_TRACE_LOGGER.annotations.push(...annotations);
+  }
+  var binaryAnnotations = [];
+  if (binaryAnnotations.length) {
+    window.PWS_TRACE_LOGGER.binary_annotations.push(...binaryAnnotations);
+  }
+  var subspans = [{"id":"6a2ff26e7b8b8d95","name":"buildResponder","parentId":"4ad04de297c57f66","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182138},{"id":"1f59157560fa3f63","name":"loader","parentId":"6a2ff26e7b8b8d95","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182137},{"id":"3f4c28511f2994d4","name":"middleware","parentId":"6a2ff26e7b8b8d95","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182138},{"id":"3e9e9956056ed985","name":"middleware: redirect","parentId":"3f4c28511f2994d4","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182137},{"id":"6027509f941e281e","name":"middleware: trailingSlashRedirect","parentId":"3f4c28511f2994d4","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182137},{"id":"2daf85534d96db59","name":"middleware: bodyParser","parentId":"3f4c28511f2994d4","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182137},{"id":"2e83eb75ff36f6c4","name":"middleware: cookieParser","parentId":"3f4c28511f2994d4","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182137},{"id":"7d1267d4576ea2df","name":"middleware: sessionParser","parentId":"3f4c28511f2994d4","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182137},{"id":"532a5a2cb81dd63f","name":"middleware: validateResourceRequests","parentId":"3f4c28511f2994d4","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182137},{"id":"1b2e61e52b3b52e3","name":"middleware: browserSupport","parentId":"3f4c28511f2994d4","startTime":1773680182137,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182138},{"id":"3498bddd2a4e9100","name":"headPromise","parentId":"4ad04de297c57f66","startTime":1773680182138,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182138},{"id":"489eff4aa9e4a512","name":"beforeWriteHeadChunked","parentId":"4ad04de297c57f66","startTime":1773680182138,"annotations":[],"binaryAnnotations":[],"status":"COMPLETED","endTime":1773680182138}];
+  if (subspans.length) {
+    window.PWS_TRACE_LOGGER.subspans.push(...subspans);
+  }
+}</script><script type="text/javascript">if (window.PWS_TRACE_LOGGER) {
+  var annotations = [{"key":"firstChunkYieldTime","timestamp":1773680182140}];
+  if (annotations.length) {
+    window.PWS_TRACE_LOGGER.annotations.push(...annotations);
+  }
+  var binaryAnnotations = [];
+  if (binaryAnnotations.length) {
+    window.PWS_TRACE_LOGGER.binary_annotations.push(...binaryAnnotations);
+  }
+  var subspans = [];
+  if (subspans.length) {
+    window.PWS_TRACE_LOGGER.subspans.push(...subspans);
+  }
+}</script></body></html>

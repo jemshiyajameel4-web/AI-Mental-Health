@@ -1,0 +1,177 @@
+{% extends 'user_nav.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* --- General Styles --- */
+        .doctors-wrapper {
+        margin-top: 120px;
+        background-color: #f8f9fc;
+        padding: 60px 0; /* Increased padding for better spacing */
+        min-height: 100vh;
+    }
+    .container {
+        max-width: 1200px;
+    }
+    .page-title {
+        font-size: 36px;
+        font-weight: 700;
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    /* --- Doctor Grid --- */
+    .doctors-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    /* --- Doctor Card --- */
+    .doctor-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+    }
+    .doctor-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+    .doctor-card-header {
+        padding: 30px 20px 20px;
+    }
+    .doctor-img-container {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 5px solid #e9ecef;
+    }
+    .doctor-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .doctor-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: #343a40;
+        margin-bottom: 5px;
+    }
+    .doctor-specialization {
+        font-size: 16px;
+        color: #5e72e4;
+        font-weight: 500;
+    }
+    .doctor-card-body {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .doctor-bio {
+        color: #6c757d;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        flex-grow: 1; /* Pushes the footer to the bottom */
+    }
+    .doctor-meta {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px 0;
+        text-align: left;
+        font-size: 14px;
+        color: #495057;
+    }
+    .doctor-meta li {
+        margin-bottom: 8px;
+    }
+    .doctor-meta i {
+        color: #adb5bd;
+        width: 18px;
+        text-align: center;
+        margin-right: 8px;
+    }
+    .doctor-card-footer {
+        padding: 0 20px 20px;
+    }
+    .btn-view-profile {
+        display: inline-block;
+        width: 100%;
+        padding: 12px;
+        background-color: #5e72e4;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background-color 0.3s;
+    }
+    .btn-view-profile:hover {
+        background-color: #4c63d2;
+        color: #fff;
+    }
+
+    /* No Doctors State */
+    .no-doctors {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+    .no-doctors i {
+        font-size: 60px;
+        color: #dee2e6;
+        margin-bottom: 20px;
+    }
+
+</style>
+
+<div class="doctors-wrapper">
+    <div class="container">
+        <h1 class="page-title">Our Certified Doctors</h1>
+
+        <div class="doctors-grid">
+            {% for doctor in doctors %}
+                <div class="doctor-card">
+                    <div class="doctor-card-header">
+                        <div class="doctor-img-container">
+                            <img src="{% if doctor.profile.photo %}{{ doctor.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ doctor.first_name }}+{{ doctor.last_name }}&background=5e72e4&color=fff&size=150{% endif %}" alt="Dr. {{ doctor.first_name }}">
+                        </div>
+                        <h2 class="doctor-name">Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h2>
+                        <p class="doctor-specialization">{{ doctor.specialization }}</p>
+                    </div>
+                    <div class="doctor-card-body">
+                        <p class="doctor-bio">
+                            {{ doctor.profile.description|default:"Experienced and compassionate professional dedicated to providing excellent patient care."|truncatewords:20 }}
+                        </p>
+                        <ul class="doctor-meta">
+                            <li><i class="fas fa-briefcase"></i> {{ doctor.experience }} Years Experience</li>
+                            <li><i class="fas fa-check-circle" style="color: #28a745;"></i> Verified Doctor</li>
+                        </ul>
+                    </div>
+                    <div class="doctor-card-footer">
+                        <a href="{% url 'sentio:doctor_detail_review' doctor.id %}" class="btn-view-profile">
+                            View Profile & Reviews
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="no-doctors">
+                    <i class="fas fa-user-md"></i>
+                    <h3>No Active Doctors Found</h3>
+                    <p>Please check back later. We are constantly updating our list of professionals.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

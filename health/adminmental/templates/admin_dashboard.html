@@ -1,0 +1,202 @@
+{% extends "admin_nav.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    /* Override Stat Card colors for variety */
+    .stat-card.bg-doc { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .stat-card.bg-pat { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+    .stat-card.bg-feed { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .stat-card.bg-pend { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #333; }
+
+    /* Recent Activity Sections */
+    .recent-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+    .recent-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #f1f3f5;
+        padding-bottom: 10px;
+    }
+    .recent-header h5 {
+        margin: 0;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    .list-group-item {
+        border: none;
+        border-bottom: 1px solid #f8f9fa;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 5px;
+    }
+    .list-group-item:last-child { border-bottom: none; }
+    .list-group-item .info { font-size: 14px; }
+    .list-group-item .info small { color: #888; display: block; }
+    .status-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    .view-all-btn {
+        font-size: 12px;
+        text-decoration: none;
+        color: #009688;
+        font-weight: 600;
+    }
+    .view-all-btn:hover { text-decoration: underline; }
+</style>
+
+<div class="container-fluid">
+    
+    <!-- Stats Cards Row -->
+    <div class="row">
+        <!-- Total Doctors -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card bg-doc">
+                <div>
+                    <h3>{{ total_doctors }}</h3>
+                    <p>Total Doctors</p>
+                </div>
+                <i class="fas fa-user-md"></i>
+            </div>
+        </div>
+
+        <!-- Total Patients -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card bg-pat">
+                <div>
+                    <h3>{{ total_patients }}</h3>
+                    <p>Total Patients</p>
+                </div>
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+
+        <!-- Active Doctors -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card">
+                <div>
+                    <h3>{{ active_doctors }}</h3>
+                    <p>Active Doctors</p>
+                </div>
+                <i class="fas fa-check-circle"></i>
+            </div>
+        </div>
+
+        <!-- Pending/Inactive Doctors -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card bg-pend">
+                <div>
+                    <h3>{{ inactive_doctors }}</h3>
+                    <p>Pending Approval</p>
+                </div>
+                <i class="fas fa-clock"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Row -->
+    <div class="row">
+        
+        <!-- Recent Doctors Column -->
+        <div class="col-lg-6">
+            <div class="recent-section">
+                <div class="recent-header">
+                    <h5><i class="fas fa-user-md mr-2"></i>Recent Doctors</h5>
+                    <a href="{% url 'adminmental:admin_manage_doctors' %}" class="view-all-btn">View All</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for doctor in recent_doctors %}
+                    <li class="list-group-item">
+                        <div class="info">
+                            <strong>Dr. {{ doctor.first_name }} {{ doctor.last_name }}</strong>
+                            <small>{{ doctor.specialization }}</small>
+                        </div>
+                        <span class="status-badge {% if doctor.status == 'active' %}badge-success{% else %}badge-warning{% endif %}">
+                            {{ doctor.status }}
+                        </span>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-center text-muted">No doctors found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Recent Patients Column -->
+        <div class="col-lg-6">
+            <div class="recent-section">
+                <div class="recent-header">
+                    <h5><i class="fas fa-users mr-2"></i>Recent Patients</h5>
+                    <a href="{% url 'adminmental:admin_patients' %}" class="view-all-btn">View All</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for patient in recent_patients %}
+                    <li class="list-group-item">
+                        <div class="info">
+                            <strong>{{ patient.first_name }} {{ patient.last_name }}</strong>
+                            <small>{{ patient.login.email }}</small>
+                        </div>
+                        <span class="text-muted small">Age: {{ patient.age }}</span>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-center text-muted">No patients found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Row -->
+    <div class="row">
+        <div class="col-12">
+            <div class="recent-section">
+                <div class="recent-header">
+                    <h5><i class="fas fa-comment-dots mr-2"></i>Recent Feedback</h5>
+                    <a href="{% url 'adminmental:admin_feedback' %}" class="view-all-btn">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Subject</th>
+                                <th class="w-50">Content</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for fb in recent_feedbacks %}
+                            <tr>
+                                <td><strong>{{ fb.full_name }}</strong><br><small class="text-muted">{{ fb.email }}</small></td>
+                                <td>{{ fb.subject }}</td>
+                                <td>{{ fb.content|truncatewords:15 }}</td>
+                                <td>{{ fb.date|date:"M d, Y" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">No feedback received yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

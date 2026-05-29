@@ -1,0 +1,43 @@
+{% extends 'user_nav.html' %}
+{% block content %}
+{% block hero_area %}{% endblock hero_area %}
+<style>
+    .video-wrapper { background-color: #f8f9fc; padding: 60px 0; }
+    .container { min-width: 900px; }
+    .video-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    }
+    .video-title { font-size: 32px; font-weight: 700; color: #2c3e50; margin-bottom: 20px; }
+    .video-description { font-size: 16px; color: #6c757d; line-height: 1.7; margin-bottom: 30px; }
+    .video-player { width: 100%; border-radius: 8px; background: #000; }
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        color: #5e72e4;
+        font-weight: 500;
+        margin-bottom: 25px;
+        text-decoration: none;
+    }
+    .btn-back:hover { color: #4c63d2; }
+    .btn-back i { margin-right: 8px; }
+</style>
+<br><br><br><br><br><br>
+<div class="video-wrapper">
+    <div class="container">
+        <a href="{% url 'user_resources' %}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Resources
+        </a>
+        <div class="video-card">
+            <h1 class="video-title">{{ video.title }}</h1>
+            <p class="video-description">{{ video.description }}</p>
+            <video class="video-player" controls>
+                <source src="{{ video.video_file.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</div>
+{% endblock content %}

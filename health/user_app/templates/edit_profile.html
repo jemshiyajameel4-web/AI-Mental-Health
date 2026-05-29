@@ -1,0 +1,35 @@
+{% extends 'user_nav.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block hero_area %}
+<style>
+    body > div:first-of-type { margin-top: 0 !important; }
+    .form-control{color: #495057;}
+</style>
+<br><br><br><br><br><br>
+<section class="hero-area" style="height: 200px; background: linear-gradient(to right, #00b09b, #96c93d);">
+    <div class="container h-100 d-flex align-items-center justify-content-center">
+        <h2 class="text-white">Edit Profile</h2>
+    </div>
+</section>
+{% endblock hero_area %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-success btn-block mt-3">Save Changes</button>
+                        <a href="{% url 'user_profile' %}" class="btn btn-link btn-block">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

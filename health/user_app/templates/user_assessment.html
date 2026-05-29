@@ -1,0 +1,91 @@
+{% extends 'user_nav.html' %}
+{% load static %}
+{% block content %}
+{% block hero_area %}{% endblock hero_area %}
+
+<style>
+    .assessment-wrapper {
+        background-color: #f8f9fc;
+        padding: 60px 0;
+        min-height: 100vh;
+    }
+    .container { min-width: 800px; }
+    .page-title { text-align: center; font-weight: 700; color: #2c3e50; margin-bottom: 40px; }
+    .question-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        border-left: 5px solid #5e72e4;
+    }
+    .question-text { font-size: 18px; font-weight: 500; color: #343a40; margin-bottom: 20px; }
+    .options { list-style: none; padding: 0; }
+    .options li { margin-bottom: 15px; }
+    .options label {
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 8px;
+        transition: background-color 0.2s;
+    }
+    .options label:hover { background-color: #f1f3f5; }
+    .options input[type="radio"] { margin-right: 12px; }
+    .submit-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(90deg, #5e72e4, #825ee4);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(94, 114, 228, 0.4);
+    }
+</style>
+<br><br><br><br><br><br><br><br>
+<div class="assessment-wrapper">
+    <div class="container">
+        <h1 class="page-title">Mental Health Assessment</h1>
+        <p class="text-center text-muted mb-5">Please answer the following questions based on how you have felt during the <strong>past two weeks</strong>.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {% for question in questions %}
+                <div class="question-card">
+                    <p class="question-text">{{ forloop.counter }}. {{ question.question }}</p>
+                    <ul class="options">
+                        <li>
+                            <label>
+                                <input type="radio" name="question_{{ question.question_id }}" value="option_a" required>
+                                {{ question.option_a }}
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="radio" name="question_{{ question.question_id }}" value="option_b" required>
+                                {{ question.option_b }}
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="radio" name="question_{{ question.question_id }}" value="option_c" required>
+                                {{ question.option_c }}
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            {% endfor %}
+            <button type="submit" class="submit-btn">Submit Assessment</button>
+        </form>
+    </div>
+</div>
+{% endblock content %}

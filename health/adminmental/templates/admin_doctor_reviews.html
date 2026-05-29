@@ -1,0 +1,74 @@
+{% extends 'admin_nav.html' %}
+
+{% block content %}
+<style>
+    .content-wrapper {
+        /* Override default content padding for better table fit */
+        padding: 90px 25px 30px;
+    }
+    .table-responsive {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .table thead th {
+        background-color: #f8f9fa;
+        border-bottom: 2px solid #dee2e6;
+        font-weight: 600;
+        color: #495057;
+    }
+    .table tbody tr:hover {
+        background-color: #f1f3f5;
+    }
+    .review-text {
+        max-width: 300px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .review-text:hover {
+        white-space: normal;
+        word-wrap: break-word;
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0">Doctor Reviews</h4>
+        <span class="badge badge-secondary">
+            Total Reviews: {{ reviews.count }}
+        </span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Patient</th>
+                    <th scope="col">Doctor</th>
+                    <th scope="col">Review</th>
+                    <th scope="col">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                <tr>
+                    <td>{{ review.patient.first_name }} {{ review.patient.last_name }}</td>
+                    <td>Dr. {{ review.doctor.first_name }} {{ review.doctor.last_name }}</td>
+                    <td class="review-text" title="{{ review.review }}">{{ review.review }}</td>
+                    <td>{{ review.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">
+                        No doctor reviews have been submitted yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock content %}

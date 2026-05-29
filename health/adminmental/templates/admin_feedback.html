@@ -1,0 +1,54 @@
+{% extends 'admin_nav.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h4 class="mb-4">
+        <i class="fas fa-comments"></i> User Feedback
+    </h4>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in feedbacks %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ f.full_name }}</td>
+                            <td>{{ f.email }}</td>
+                            <td>{{ f.subject }}</td>
+                            <td style="max-width:300px;">
+                                {{ f.content }}
+                            </td>
+                            <td>{{ f.date|date:"d M Y, h:i A" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">
+                                No feedback available
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

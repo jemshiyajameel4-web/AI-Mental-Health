@@ -1,0 +1,12 @@
+Django==4.2
+Flask==2.0.2
+django-crispy-forms==1.14.0
+crispy-bootstrap4==2022.1
+Pillow==9.5.0
+numpy==1.23.5
+pandas==1.5.3
+nltk==3.8.1
+tensorflow==2.10.1
+keras==2.10.0
+h5py==3.8.0
+requests==2.31.0

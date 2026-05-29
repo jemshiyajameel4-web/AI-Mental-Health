@@ -1,0 +1,48 @@
+{% extends 'user_nav.html' %}
+{% block content %}
+{% block hero_area %}{% endblock hero_area %}
+<style>
+    .article-wrapper { background-color: #f8f9fc; padding: 60px 0; }
+    .container { min-width: 800px; }
+    .article-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 40px 50px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    }
+    .article-title { font-size: 36px; font-weight: 700; color: #2c3e50; margin-bottom: 20px; }
+    .article-meta { color: #6c757d; font-size: 14px; margin-bottom: 30px; }
+    .article-content {
+        font-size: 18px;
+        color: #495057;
+        line-height: 1.8;
+    }
+    .article-content p { margin-bottom: 20px; }
+    .article-content h2 { font-size: 24px; font-weight: 600; color: #343a40; margin-top: 30px; margin-bottom: 15px; }
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        color: #5e72e4;
+        font-weight: 500;
+        margin-bottom: 25px;
+        text-decoration: none;
+    }
+    .btn-back:hover { color: #4c63d2; }
+    .btn-back i { margin-right: 8px; }
+</style>
+<br><br><br><br><br><br>
+<div class="article-wrapper">
+    <div class="container">
+        <a href="{% url 'user_resources' %}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Resources
+        </a>
+        <div class="article-card">
+            <h1 class="article-title">{{ article.title }}</h1>
+            <p class="article-meta">Published on {{ article.created_at|date:"F j, Y" }}</p>
+            <div class="article-content">
+                {{ article.content|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

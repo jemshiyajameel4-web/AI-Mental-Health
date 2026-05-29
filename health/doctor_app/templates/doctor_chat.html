@@ -1,0 +1,190 @@
+{% extends 'doctor_nav.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* --- WhatsApp Web Style --- */
+    .chat-wrapper {
+        display: flex;
+        height: calc(100vh - 110px); /* Adjust based on header height */
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* --- Left Panel (Chat List) --- */
+    .chat-list-panel {
+        width: 350px;
+        background-color: #fff;
+        border-right: 1px solid #e9ecef;
+        display: flex;
+        flex-direction: column;
+    }
+    .chat-list-header {
+        padding: 15px 20px;
+        background-color: #f0f2f5;
+        font-size: 20px;
+        font-weight: 500;
+        color: #111b21;
+        border-bottom: 1px solid #e9ecef;
+    }
+    .chat-list {
+        flex-grow: 1;
+        overflow-y: auto;
+    }
+    .chat-list-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        border-bottom: 1px solid #f0f2f5;
+        transition: background-color 0.2s;
+    }
+    .chat-list-item:hover {
+        background-color: #f5f6f6;
+    }
+    .chat-list-item.active {
+        background-color: #e9ebeb;
+    }
+    .chat-list-item img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin-right: 15px;
+    }
+    .chat-list-item-content {
+        flex-grow: 1;
+        min-width: 0; /* Allows text truncation */
+    }
+    .chat-list-item-name {
+        font-weight: 500;
+        color: #111b21;
+    }
+    .chat-list-item-message {
+        font-size: 14px;
+        color: #667781;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .chat-list-item-time {
+        font-size: 12px;
+        color: #667781;
+        margin-left: 10px;
+    }
+
+    /* --- Right Panel (Chat Window) --- */
+    .chat-window-panel {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+         background-image: url("{% static 'user_app/img/bg-chat.png' %}");
+    }
+    .chat-window-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #8696a0;
+        font-size: 22px;
+        font-weight: 300;
+    }
+    .chat-header {
+        padding: 15px 20px;
+        background-color: #f0f2f5;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .chat-header img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 15px;
+    }
+    .chat-header-info h3 { margin: 0; font-size: 18px; }
+    .chat-header-info p { margin: 0; font-size: 14px; color: #667781; }
+    
+    .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; }
+    .chat-input-area { padding: 15px 20px; background: #f0f2f5; }
+    .chat-input { width: 100%; border: none; padding: 10px 15px; border-radius: 20px; background: #fff; outline: none; }
+    .send-btn { background: none; border: none; color: #54656f; font-size: 22px; padding: 5px 10px; cursor: pointer; }
+    .send-btn:hover { color: #333; }
+
+    /* --- Message Bubbles (reuse from previous) --- */
+    .message { display: flex; margin-bottom: 12px; max-width: 75%; }
+    .message.sent { margin-left: auto; flex-direction: column; align-items: flex-end; }
+    .message.received { margin-right: auto; }
+    .message-bubble { padding: 8px 12px; border-radius: 18px; line-height: 1.4; }
+    .message.sent .message-bubble { background-color: #1f2937; color: #fff; }
+    .message.received .message-bubble { background-color: #e9ebeb; color: #111b21; }
+</style>
+
+<div class="chat-wrapper">
+    <!-- Left Panel: Chat List -->
+    <div class="chat-list-panel">
+        <div class="chat-list-header">Chats</div>
+        <div class="chat-list">
+            {% for item in chat_list %}
+                <a href="{% url 'doctor_chat_with_patient' item.patient.id %}" 
+                   class="chat-list-item {% if selected_patient and selected_patient.id == item.patient.id %}active{% endif %}">
+                    <img src="{% if item.patient.login.profile.photo %}{{ item.patient.login.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ item.patient.first_name }}+{{ item.patient.last_name }}&background=54656f&color=fff&size=50{% endif %}" alt="{{ item.patient.first_name }}">
+                    <div class="chat-list-item-content">
+                        <div class="chat-list-item-name">{{ item.patient.first_name }} {{ item.patient.last_name }}</div>
+                        <div class="chat-list-item-message">{{ item.last_message.message }}</div>
+                    </div>
+                    <span class="chat-list-item-time">{{ item.last_message.time_stamp|date:"g:i A" }}</span>
+                </a>
+            {% empty %}
+                <div style="padding: 20px; text-align: center; color: #8696a0;">
+                    No chats yet.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Right Panel: Chat Window -->
+    <div class="chat-window-panel">
+        {% if selected_patient %}
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <img src="{% if selected_patient.login.profile.photo %}{{ selected_patient.login.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ selected_patient.first_name }}+{{ selected_patient.last_name }}&background=54656f&color=fff&size=40{% endif %}" alt="{{ selected_patient.first_name }}">
+                <div class="chat-header-info">
+                    <h3>{{ selected_patient.first_name }} {{ selected_patient.last_name }}</h3>
+                    <p>Patient</p>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="message-box">
+                {% for msg in chat_history %}
+                    <div class="message {% if msg.sender == 'Doctor' %}sent{% else %}received{% endif %}">
+                        <div class="message-bubble">{{ msg.message }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Chat Input -->
+            <form method="post" class="chat-input-area" style="display: flex; align-items: center;">
+                {% csrf_token %}
+                <input type="text" name="message" class="chat-input" placeholder="Type a message" autocomplete="off" required>
+                <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        {% else %}
+            <!-- Placeholder when no chat is selected -->
+            <div class="chat-window-placeholder">
+                Select a chat to start messaging
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Auto-scroll to the bottom of the chat on page load
+    const messageBox = document.getElementById('message-box');
+    if (messageBox) {
+        messageBox.scrollTop = messageBox.scrollHeight;
+    }
+</script>
+
+{% endblock content %}

@@ -1,0 +1,259 @@
+{% extends 'user_nav.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* --- General Styles --- */
+    .doctor-detail-wrapper {
+        background-color: #f8f9fc;
+        padding: 40px 0;
+        min-height: 100vh;
+        /* ADDED MARGIN TOP AS REQUESTED */
+        margin-top: 150px;
+    }
+    .container {
+        max-width: 900px;
+    }
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        color: #5e72e4;
+        font-weight: 500;
+        margin-bottom: 25px;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+    .back-link:hover {
+        color: #4c63d2;
+    }
+    .back-link i {
+        margin-right: 8px;
+    }
+
+    /* --- Doctor Profile Card --- */
+    .doctor-profile-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        margin-bottom: 40px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .doctor-image {
+        flex: 0 0 300px;
+        background-size: cover;
+        background-position: center;
+        min-height: 400px;
+    }
+    .doctor-info {
+        flex: 1;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .doctor-name {
+        font-size: 32px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    .doctor-specialization {
+        font-size: 18px;
+        color: #5e72e4;
+        font-weight: 500;
+        margin-bottom: 20px;
+    }
+    .doctor-meta {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+    .doctor-meta li {
+        color: #6c757d;
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+    .doctor-meta i {
+        color: #adb5bd;
+        width: 20px;
+    }
+    .doctor-bio {
+        color: #495057;
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    /* --- Reviews Section --- */
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+    }
+    .section-title i {
+        margin-right: 10px;
+        color: #5e72e4;
+    }
+    .review-card {
+        background: #fff;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .review-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+    }
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .review-author {
+        font-weight: 600;
+        color: #343a40;
+    }
+    .review-date {
+        font-size: 13px;
+        color: #adb5bd;
+    }
+    .review-text {
+        color: #495057;
+        line-height: 1.6;
+    }
+    .no-reviews {
+        text-align: center;
+        padding: 40px;
+        color: #6c757d;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    /* --- Add Review Form --- */
+    .add-review-card {
+        background: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+    }
+    .add-review-card .form-control {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+    }
+    .btn-submit-review {
+        background: #5e72e4;
+        color: #fff;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    .btn-submit-review:hover {
+        background: #4c63d2;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(94, 114, 228, 0.3);
+    }
+
+    /* --- Alert Styling --- */
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border: 1px solid transparent;
+        font-size: 15px;
+    }
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+    .alert-error {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+</style>
+
+<div class="doctor-detail-wrapper">
+    <div class="container">
+        <!-- Display Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <a href="{% url 'user_doctors' %}" class="back-link">
+            <!-- THIS ICON WILL NOW DISPLAY -->
+            <i class="fas fa-arrow-left"></i> Back to All Doctors
+        </a>
+
+        <!-- Doctor Profile Card -->
+        <div class="doctor-profile-card">
+            <div class="doctor-image" style="background-image: url('{% if doctor.profile.photo %}{{ doctor.profile.photo.url }}{% else %}{% static 'img/doctor-placeholder.jpg' %}{% endif %}');">
+            </div>
+            <div class="doctor-info">
+                <h1 class="doctor-name">Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h1>
+                <p class="doctor-specialization">{{ doctor.specialization }}</p>
+                <ul class="doctor-meta">
+                    <!-- THESE ICONS WILL NOW DISPLAY -->
+                    <li><i class="fas fa-briefcase"></i> {{ doctor.experience }} Years of Experience</li>
+                    <li><i class="fas fa-phone"></i> {{ doctor.contact_no }}</li>
+                </ul>
+                <p class="doctor-bio">
+                    {{ doctor.profile.description|default:"No bio provided." }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <h2 class="section-title">
+            <!-- THIS ICON WILL NOW DISPLAY -->
+            <i class="fas fa-comments"></i> Patient Reviews
+        </h2>
+        
+        {% if reviews %}
+            {% for review in reviews %}
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-author">{{ review.patient.first_name }} {{ review.patient.last_name }}</span>
+                    <span class="review-date">{{ review.created_at|date:"F j, Y" }}</span>
+                </div>
+                <p class="review-text">{{ review.review }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-reviews">
+                <!-- THIS ICON WILL NOW DISPLAY -->
+                <i class="fas fa-comment-slash fa-3x" style="color: #dee2e6; margin-bottom: 15px;"></i>
+                <p>No reviews yet. Be the first to share your experience!</p>
+            </div>
+        {% endif %}
+
+        <!-- Add Review Form -->
+        <div class="add-review-card mt-4">
+            <h3 class="mb-3">Share Your Experience</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <textarea name="review" class="form-control" rows="4" placeholder="Write your review for Dr. {{ doctor.last_name }}..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit-review">Submit Review</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock content %}

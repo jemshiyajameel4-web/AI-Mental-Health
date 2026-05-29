@@ -1,0 +1,154 @@
+{% extends 'user_nav.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f5f7fb;
+    }
+
+    .feedback-container {
+        margin: 80px 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .feedback-card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 420px;
+        padding: 35px 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .feedback-card h2 {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .feedback-card p {
+        text-align: center;
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .input-group-custom {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 30px;
+        padding: 6px;
+        margin-bottom: 18px;
+    }
+
+    .input-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #a020f0, #7b2cbf);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 16px;
+        margin-right: 10px;
+    }
+
+    .input-group-custom input {
+        border: none;
+        outline: none;
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 30px;
+    }
+
+    .feedback-textarea {
+        width: 100%;
+        border-radius: 20px;
+        border: 1px solid #ddd;
+        padding: 15px;
+        resize: none;
+        height: 120px;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .feedback-textarea:focus,
+    .input-group-custom input:focus {
+        outline: none;
+    }
+
+    .submit-btn {
+        width: 100%;
+        border: none;
+        border-radius: 30px;
+        padding: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(135deg, #a020f0, #7b2cbf);
+        transition: 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        box-shadow: 0 8px 20px rgba(160, 32, 240, 0.4);
+        transform: translateY(-2px);
+    }
+</style>
+<section class="medilife-contact-area section-padding-100">
+    <div class="container">
+        <div class="row justify-content-center">
+<div class="feedback-container">
+    <div class="feedback-card">
+
+        <h2>FEEDBACK FORM</h2>
+        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="input-group-custom">
+                <div class="input-icon">
+                    <i class="fa fa-user"></i>
+                </div>
+                <input type="text" name="full_name" placeholder="Your Name" required>
+            </div>
+
+            <div class="input-group-custom">
+                <div class="input-icon">
+                    <i class="fa fa-envelope"></i>
+                </div>
+                <input type="email" name="email" placeholder="Mail Id" required>
+            </div>
+
+            <div class="input-group-custom">
+                <div class="input-icon">
+                    <i class="fa fa-phone"></i>
+                </div>
+                <input type="text" name="subject" placeholder="Mobile Number" required>
+            </div>
+
+            <textarea name="content" class="feedback-textarea" placeholder="Your Feedback (Within 400 Characters)" maxlength="400" required></textarea>
+
+            <button type="submit" class="submit-btn">
+                SUBMIT
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
